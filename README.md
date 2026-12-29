@@ -16,22 +16,20 @@ Elektronik II dersi projesi: şema, simülasyon, breadboard, elde üretilmiş PC
 
 ## Nasıl çalışıyor
 
-```
-12 V → sigorta → DC-DC modül (±12 V) → bütün entegreler
+![Devrenin çalışma şeması](gorseller/nasil_calisiyor.png)
 
-LM311 karşılaştırıcı → diyot sınırlayıcı → TL082 tampon → KARE
-        ↑                                                  │
-        │                                     frekans potu │
-        └────────── ÜÇGEN ←── TL082 integratör ←───────────┘
-                      │
-                      └→ BC547 çifti → TL082 fark yükselteci → SİNÜS
+Numaralar şemadaki kutularla aynıdır.
 
-KARE / ÜÇGEN / SİNÜS → komütatör → genlik potu → TL082 (×2,2) → 50 Ω → ÇIKIŞ
-```
+1. **Karşılaştırıcı**, kare ile üçgenin toplamının işaretine bakar. Toplam sıfırı geçince çıkışı yön değiştirir.
+2. **Sınırla + tamponla:** Diyotlar bu çıkışı yaklaşık ±3,8 V'ta keser, TL082 tamponlar. **Kare dalga** budur.
+3. **İntegratör**, kareyi rampaya çevirir: kare artıdayken üçgen iner, eksideyken çıkar. **Üçgen dalga** budur.
+4. **Sinüs şekillendirici**, üçgenin tepelerini transistör çiftiyle yuvarlatır. İki trimpot biçimi ve simetriyi ayarlar. **Sinüs dalga** budur.
+5. **Dalga komütatörü** üç dalgadan birini seçer, genlik potu boyunu ayarlar.
+6. **Yükselteç** seçilen dalgayı 1 + 12 kΩ / 10 kΩ = 2,2 kat büyütür ve 50 Ω üzerinden çıkışa verir.
 
-- **Frekans:** f = 1 / (4·R·C). Komütatör kondansatörü, pot direnci değiştirir.
-- **Sinüs:** Üçgenin tepeleri transistör çiftinde yuvarlatılır. İki trimpot biçimi ve simetriyi ayarlar.
-- **Çıkış kazancı:** 1 + 12 kΩ / 10 kΩ = 2,2
+**Devre neden kendi kendine salınıyor?** Kare +3,8 V iken üçgen iner. Üçgen yaklaşık −3,8 V'a gelince toplam sıfırı geçer ve kare −3,8 V'a atlar. Bu kez üçgen çıkmaya başlar, +3,8 V'ta kare yine döner. Bu döngü sürekli tekrarlanır.
+
+**Frekans nasıl değişiyor?** f = 1 / (4·R·C). Kademe komütatörü kondansatörü (C) değiştirip yaklaşık 10'ar kat atlar, frekans potu direnci (R) değiştirip ince ayar yapar.
 
 ## Simülasyon sonuçları
 
@@ -49,6 +47,35 @@ PSpice, ideal ±12 V besleme, genlik potu tam açık. **Bunlar ölçüm değildi
 | 2 | 48 nF | 69,8 Hz – 1,44 kHz |
 | 3 | 5,7 nF | 587 Hz – 11,85 kHz |
 | 4 | 1 nF | 3,32 – 60,0 kHz |
+
+### PSpice dalga şekilleri
+
+Her grafikte üstten alta çıkıştaki kare, üçgen ve sinüs var. Üçü de aynı çıkıştan, komütatörün üç konumu için ayrı ayrı alındı.
+
+**Yaklaşık 927 Hz** (C = 48 nF, pot 2 kΩ)
+
+![PSpice, 927 Hz](gorseller/pspice_927Hz.png)
+
+| 10 Hz (C = 471 nF, pot 49,48 kΩ) | 50 kHz (C = 1 nF, pot 950 Ω) |
+|---|---|
+| ![PSpice, 10 Hz](gorseller/pspice_10Hz.png) | ![PSpice, 50 kHz](gorseller/pspice_50kHz.png) |
+
+50 kHz'te karenin kenarları TL082'nin hız sınırı yüzünden eğikleşir.
+
+<details>
+<summary><b>Simülasyonda kullanılan OrCAD şemaları</b> (açmak için tıklayın)</summary>
+
+**Karşılaştırıcı, diyot sınırlayıcı, tampon ve integratör**
+
+![OrCAD şeması 1](gorseller/pspice_sema_1.png)
+
+**Sinüs şekillendirici, dalga seçimi ve çıkış katı**
+
+![OrCAD şeması 2](gorseller/pspice_sema_2.png)
+
+Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil edildi.
+
+</details>
 
 ## Gerçek devrenin durumu
 
