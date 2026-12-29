@@ -1,24 +1,32 @@
 # Analog Sinyal Jeneratörü
 
-**Sinüs, üçgen ve kare dalga üreten, hazır sinyal üreteci entegresi kullanmayan analog devre.** Frekans aralığı tasarımda 10 Hz – 50 kHz, besleme tek 12 V DC.
+LM311, TL082 ve BC547 ile kurulmuş sinüs, üçgen ve kare dalga üreteci. Hazır sinyal üreteci entegresi kullanılmadı.
 
-Elektronik II dersi projesi: şema, simülasyon, breadboard, elde üretilmiş PCB ve ön panel.
+![Kart ve ön panelin 3D montajı](RevB_Tam_Montaj/Tam_Montaj.png)
 
-*English: An analog function generator (sine, triangle, square; 10 Hz – 50 kHz by design) built from an LM311, two TL082s and a BC547 pair, with no dedicated waveform IC. KiCad files, SPICE models, an interactive 3D breadboard guide and a printable front panel are included. Documentation is in Turkish.*
-
-![PCB](gorseller/pcb.jpg)
-
-*Kartın 28 Aralık 2026'daki, arıza giderme sırasındaki hâli.*
-
-| Tasarım (KiCad) | Panelle birlikte 3D montaj |
+| Özellik | Değer |
 |---|---|
-| ![Kart](Sinyal_RevB/Kart.png) | ![Montaj](RevB_Tam_Montaj/Tam_Montaj.png) |
+| Dalga şekilleri | Sinüs, üçgen, kare |
+| Frekans | 10 Hz – 50 kHz, 4 kademe + ince ayar (tasarım) |
+| Çıkış | Yaklaşık 17 Vpp, 50 Ω çıkış direnci (simülasyon) |
+| Besleme | 12 V DC, kart üzerinde ±12 V'a çevrilir |
+| Kart | 120 × 98 mm, tek yüzlü, KiCad 9 |
+
+[Çalışma ilkesi](#nasıl-çalışıyor) · [Simülasyon](#simülasyon-sonuçları) · [Gerçek devre](#gerçek-devrenin-durumu) · [Arıza giderme](#arıza-gidermeden-çıkan-dersler) · [Dosyalar](#klasörler) · [Yapım notları](#kendiniz-yapacaksanız)
+
+*An analog function generator (sine, triangle, square; 10 Hz – 50 kHz by design) built from an LM311, two TL082s and a BC547 pair, with no dedicated waveform IC. Documentation is in Turkish.*
 
 ## Nasıl çalışıyor
 
-![Devrenin çalışma şeması](gorseller/nasil_calisiyor.png)
+![Kare, üçgen ve sinüsün oluşumu](gorseller/calisma.gif)
 
-Numaralar şemadaki kutularla aynıdır.
+*Animasyon çok yavaşlatılmıştır. Dalgalar ideal çizilmiştir, ölçüm değildir.*
+
+Kare dalga üçgeni sürer, üçgen de sınıra gelince karenin yönünü değiştirir. Devre bu döngüyle kendi kendine salınır. Sinüs, üçgenin tepeleri yuvarlatılarak elde edilir.
+
+### Bütün devre
+
+![Devrenin çalışma şeması](gorseller/nasil_calisiyor.png)
 
 1. **Karşılaştırıcı**, kare ile üçgenin toplamının işaretine bakar. Toplam sıfırı geçince çıkışı yön değiştirir.
 2. **Sınırla + tamponla:** Diyotlar bu çıkışı yaklaşık ±3,8 V'ta keser, TL082 tamponlar. **Kare dalga** budur.
@@ -78,6 +86,10 @@ Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil e
 </details>
 
 ## Gerçek devrenin durumu
+
+![Lehimlenmiş kart](gorseller/pcb.jpg)
+
+*Kartın 28 Aralık 2026'daki, arıza giderme sırasındaki hâli.*
 
 - **Breadboard:** Üç dalga da osiloskopta görüldü.
 - **PCB:** Çıkış katındaki arızalı TL082 değiştirildikten sonra çalıştı.
