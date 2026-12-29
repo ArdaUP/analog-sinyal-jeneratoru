@@ -2,7 +2,7 @@
 
 **Sinüs, üçgen ve kare dalga üreten, hazır sinyal üreteci entegresi kullanmayan analog devre.** Frekans aralığı tasarımda 10 Hz – 50 kHz, besleme tek 12 V DC.
 
-Elektronik II dersi için dört kişilik bir öğrenci ekibinin projesi: şema, simülasyon, breadboard, elde üretilmiş PCB ve ön panel.
+Elektronik II dersi projesi: şema, simülasyon, breadboard, elde üretilmiş PCB ve ön panel.
 
 *English: An analog function generator (sine, triangle, square; 10 Hz – 50 kHz by design) built from an LM311, two TL082s and a BC547 pair, with no dedicated waveform IC. KiCad files, SPICE models, an interactive 3D breadboard guide and a printable front panel are included. Documentation is in Turkish.*
 
@@ -62,7 +62,7 @@ PSpice, ideal ±12 V besleme, genlik potu tam açık. **Bunlar ölçüm değildi
 - PCB'de güç LED'i ara sıra sönükleşti. Gevşek temas veya soğuk lehimden şüphelenildi, doğrulanmadı.
 - 50 kHz'te karenin kenarları eğikleşir; nedeni TL082'nin hız sınırıdır.
 
-## Arıza gidermeden öğrendiklerimiz
+## Arıza gidermeden çıkan dersler
 
 | Belirti | Neden / çözüm |
 |---|---|
@@ -89,7 +89,7 @@ PSpice, ideal ±12 V besleme, genlik potu tam açık. **Bunlar ölçüm değildi
 - KiCad 9 ile açın: `Sinyal_RevB/Sinyal/Sinyal.kicad_pro`. ERC 0 hata, DRC 0 ihlal.
 - Transfer çizimini **%100 ölçekte** basın, delikleri parçalarla karşılaştırmadan aşındırmayın.
 - Parçaları bakır yüze takarsanız kart KiCad görünüşünün aynası olur. Fotoğraftaki kartta bu yüzden entegrelerin bacakları ters kıvrıldı.
-- Bizim kartta tasarımdaki 2 W'lık A1212S-2WR3 yerine 1 W'lık bir A1212S kullanıldı.
+- Fotoğraftaki kartta tasarımdaki 2 W'lık A1212S-2WR3 yerine 1 W'lık bir A1212S kullanıldı.
 - Dalga komütatörünü **güç kapalıyken** çevirin.
 
 **Güvenlik:** Devre yalnız 12 V DC ile çalışır. Şebekeden yalıtılmış bir adaptör kullanın.
