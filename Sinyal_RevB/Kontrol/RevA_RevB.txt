@@ -1,0 +1,16 @@
+KiCad 9.0.7   /   EEM 3121   /   Rev B
+
+RevA ve RevB arasında ortak 139 elektriksel ped karşılaştırıldı.
+Köprüler birleştirildiğinde değişen tek ortak ped R4.1 (LIM → SQ).
+Ortak parçaların değerleri, ayak izleri ve ped çapları korundu.
+J1 ve J2 kaldırıldı. J_IN1, F1, D14, C13–C16, U4 ve TP1–TP3 eklendi.
+W1–W6 düz tellerin ölçüleri 11, 15, 9, 14, 7 ve 8 mm.
+
+KiCad şema ağ listesi ile kartın 47 ağı karşılaştırıldı. Fark yok.
+U4   1 +12V_F    2 GND    3 yok    4 −12V    5 GND_3    6 +12V
+W6, GND ile GND_3 bağlantısıdır. D14.1 F1.2 tarafında, D14.2 GND.
+U4 gövdesi altında kendi pinlerinin yukarı çıkan kısa bağlantıları
+dışında iz yok. B.Cu üzerinde 300 iz parçası, 0 via, 0 üst yüz izi.
+Sinyal 0,60 mm. Besleme 0,80 mm veya daha geniş. Giriş 1,10 mm.
+Genel ağ boşluğu 0,60 mm. Yalnız D1 ped çifti 0,59 mm.
+Alt sınır 0,50 mm. DRC ve ERC raporları aynı klasördedir.

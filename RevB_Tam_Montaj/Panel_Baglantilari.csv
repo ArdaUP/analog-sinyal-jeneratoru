@@ -1,0 +1,21 @@
+﻿Grup;Birinci uç;İkinci uç;Modeldeki renk (RGB);Uygulama
+Giriş;Jak +;DC120 • birinci uç;#DB3427;Fiş takılıyken jakın artı ucunu ölçerek belirle.
+Giriş;DC120 • ikinci uç;J_IN1.1  ·  +12 V;#DB3427;Klemensin üst girişine soldan girer.
+Giriş;Jak −;J_IN1.2  ·  0 V;#252935;Eksi anahtara uğramaz. Jakın anahtarlı üçüncü ucunu boş bırak.
+Frekans;J4.1  ·  FREQ;A • dış uç (CCW);#8D49DE;Pota önden bakarken saat yönünün tersi son konumda sürgüye değen uç.
+Frekans;J4.2  ·  SQ;B • dış uç (CW);#F37528;Saat yönü son konumunda B sürgüsüne değen dış uç.
+Frekans;A • CCW;A • sürgü;#FFBB16;Kanal A’nın orta ve dış uçlarını birleştir.
+Frekans;B • CCW;B • sürgü;#FFBB16;Kanal B’nin orta ve dış uçlarını birleştir.
+Frekans;A • CW;B • CCW;#CD3371;Seri bağlantı. Saat yönünde J4.1 ile J4.2 arası direnç azalmalı.
+Kademe;J3.1  ·  SUM;Kademe • ortak;#252935;Komütatörün seçilen kutbundaki ortak ucu kullan.
+Kademe;J3.2  ·  470 nF;Kademe • 1. konum;#0BB681;Dördüncü kontağı boş bırak. C12 tüm kademelerde bağlıdır.
+Kademe;J3.3  ·  47 nF;Kademe • 2. konum;#167BDD;Dördüncü kontağı boş bırak. C12 tüm kademelerde bağlıdır.
+Kademe;J3.4  ·  4,7 nF;Kademe • 3. konum;#8D49DE;Dördüncü kontağı boş bırak. C12 tüm kademelerde bağlıdır.
+Dalga;J5.1  ·  SQ;Dalga • kare;#F37528;Üç sinyal için aynı kutba ait üç ayrı kontak kullan.
+Dalga;J5.2  ·  TRI;Dalga • üçgen;#167BDD;Üç sinyal için aynı kutba ait üç ayrı kontak kullan.
+Dalga;J5.3  ·  SIN;Dalga • sinüs;#CD3371;Üç sinyal için aynı kutba ait üç ayrı kontak kullan.
+Dalga;Dalga • ortak;Genlik • CW;#FFBB16;Bu tel iki panel elemanı arasındadır. Kartta ayrı bir J5 ortak pedi yoktur.
+Genlik;J6.1  ·  0 V;Genlik • CCW;#252935;En düşük genlik konumunda orta uçla birleşen uç.
+Genlik;J6.2  ·  AMP;Genlik • sürgü;#05B9DC;10 kΩ potansiyometrenin orta ucu.
+BNC;J7.2  ·  OUT;BNC • Merkez;#FFF2D8;J7 üst vidası sinyal, alt vidası ekran. Ortadaki siyah kılıf koaksiyel kablodur.
+BNC;J7.1  ·  0 V;BNC • Ekran;#566271;J7 üst vidası sinyal, alt vidası ekran. Ortadaki siyah kılıf koaksiyel kablodur.

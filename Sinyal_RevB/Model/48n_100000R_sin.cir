@@ -1,0 +1,93 @@
+Analog signal generator | Rev B | behavioral estimate only
+* Ideal matching, 25 C. No panel parasitics. Not a manufacturer model.
+* All links installed. Ceff includes C12. Selected output: sin.
+.param Rpot=100000 Ceff=48n
+* Supply at steady state: common return, nominal ideal DC rails or sensitivity corners.
+* No switching, fault, load regulation, start-up or manufacturer DC/DC model.
+Vadapter raw 0 12
+Vfuse raw fused 0
+D14 0 fused shunt
+.model shunt d
+C13 fused 0 100u ic=12
+C14 fused 0 2.2u ic=12
+Vcc vp 0 12
+Vee vn 0 -12
+C1 vp 0 100u ic=12
+C2 0 vn 100u ic=12
+C15 vp 0 1u ic=12
+C16 0 vn 1u ic=12
+C357 vp 0 300n ic=12
+C468 0 vn 300n ic=12
+R1 vp led 4.7k
+D1 led 0 green
+.model green d(is=3e-21 n=2)
+* Finite bandwidth and slew, output limited to +/-9.6 V
+.subckt oa p m o
+Bgm 0 z I=0.013*tanh(1.45*(v(p)-v(m)))
+Ccomp z 0 1n
+Rdc z 0 5.3meg
+Dhi z hi clamp
+Dlo lo z clamp
+Vhi hi 0 9
+Vlo lo 0 -9
+Eout x 0 z 0 1
+Rout x o 28
+.ends
+.model clamp D(Is=1e-13 N=1)
+* Open collector, 22 ohm on resistance, RC approximation of delay
+Bcomp logic 0 V=tanh(350*(v(sch)+0.001))
+Rdel logic delayed 1k
+Cdel delayed 0 230p IC=1
+Scol oc vn 0 delayed swc
+.model swc SW(ron=22 roff=1e9 vt=0 vh=0.01)
+.model d4148 D(Is=4n N=1.9 Rs=.65 Cjo=3p Tt=4n)
+.model q547 NPN(Is=1.8e-14 BF=250 VAF=90 Cje=15p Cjc=4p TF=.42n)
+R2 vp oc 2.2k
+R3 oc lim 3.9k
+R4 sq sch 10k
+R5 sch tri 10k
+D2 p1 0 d4148
+D8 0 n1 d4148
+D3 p2 p1 d4148
+D9 n1 n2 d4148
+D4 p3 p2 d4148
+D10 n2 n3 d4148
+D5 p4 p3 d4148
+D11 n3 n4 d4148
+D6 p5 p4 d4148
+D12 n4 n5 d4148
+D7 lim p5 d4148
+D13 n5 lim d4148
+R6 freq sum 3.9k
+R7 freq sum 47k
+R8 tri b1 47k
+Q1 ca b1 tail q547
+Q2 cb 0 tail q547
+R9 vn tail 12k
+R10 ca ra 3.9k
+R11 cb rb 3.9k
+R12 ca inv 47k
+R13 sin inv 47k
+R14 cb non 47k
+R15 0 non 47k
+R16 amp 0 100k
+R17 nfb 0 10k
+R18 drv nfb 12k
+R19 drv out 100
+R20 drv out 100
+X2a lim sq sq oa
+X2b 0 sum tri oa
+Ctime tri sum {Ceff} ic=0.05
+Rfreq sq freq {Rpot}
+Rshape b1 0 950
+Rleft vp ra 1k
+Rright vp rb 1k
+X3a non inv sin oa
+Rpanel sin amp 1
+Rvol amp 0 10k
+X3b amp nfb drv oa
+Rscope out 0 1meg
+.options method=gear reltol=0.0004 itl4=300 temp=25
+.save v(tri) v(sq) v(sin) v(out) v(lim) v(b1)
+.tran 6.630475443e-06 0.2188056896 0 6.630475443e-06 uic
+.end

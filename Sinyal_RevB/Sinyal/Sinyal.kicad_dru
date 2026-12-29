@@ -1,0 +1,6 @@
+(version 1)
+(rule "B.Cu only" (layer "F.Cu") (constraint disallow track))
+(rule "No vias" (constraint disallow via))
+(rule "LED 2.54mm" (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('D1') && B.memberOfFootprint('D1')") (constraint clearance (min 0.59mm)))
+(rule "Power" (condition "A.Type == 'Track' && A.NetClass == 'Power'") (constraint track_width (min 0.8mm)))
+(rule "Input" (condition "A.Type == 'Track' && A.NetClass == 'Input'") (constraint track_width (min 1.0mm)))

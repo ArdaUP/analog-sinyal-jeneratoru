@@ -1,0 +1,18 @@
+EEM 3121 · Rev B   |   Transfer_1_1.pdf
+Sayfa boyutu A4 dikey, kart 120 × 98 mm. Ölçek 1:1. Aynalama kapalı.
+Cetvelin iki uç çizgisi arası dijital ölçüm 100,00 mm (635 dpi).
+KiCad 9.0.7 B.Cu PDF dışa aktarımı ve transfer kalıbı, 25 piksel/mm
+çözünürlükte üst üste karşılaştırıldı. Delik merkez işaretleri ve 4 M3
+kılavuzu ayrıldı. ±2 piksel tolerans dışındaki fark 0 piksel.
+
+600 dpi siyah-beyaz transfer çıktısında bağlı bakır bölgeleri tarandı.
+KiCad şemasından alınan XML netlist ile karşılaştırma
+  47 ayrı bakır ağı, 173 elektriksel ped, 4 mekanik delik
+  45 çok pedli ağ ve U1.5 ile U1.6 için iki tekil ped
+  Ağlar arası istenmeyen birleşme 0
+  Aynı ağ içinde kopukluk 0
+  Artan bakır parçası 0
+  Tüm deliklerin merkez işaretleri mevcut.
+
+Bu sonuçlar sayısal dosyalar içindir. Yazıcı ölçeğini ve aşındırılan
+kartı ayrıca denetle. Delik çapları Delikler.csv içinde verilmiştir.
