@@ -87,9 +87,9 @@ Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil e
 
 ## Gerçek devrenin durumu
 
-![Lehimlediğim kart](gorseller/kart.jpg)
+![Lehimlediğim kart](gorseller/kart_modullu.jpg)
 
-*Lehimlediğim kart, 22 Aralık 2026. DC-DC modülünü ve üç kondansatörü bu fotoğraftan sonra taktım.*
+*Lehimlediğim kart. Altta ortadaki siyah parça, 12 V'tan ±12 V üreten A1212S modülü.*
 
 - **Breadboard:** Üç dalgayı da osiloskopta gördüm.
 - **PCB:** Çıkış katındaki arızalı TL082'yi değiştirdikten sonra çalıştı.
