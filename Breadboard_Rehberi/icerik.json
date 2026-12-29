@@ -7,7 +7,6 @@
    {"konu":"Breadboard","yer":"Kısıtlar, madde 2","metin":"Devre önce breadboard üzerinde kurulup test edilmeli, ardından baskı devre (PCB) üzerinde gerçekleştirilmelidir."},
    {"konu":"Breadboard","yer":"Kısıtlar, madde 3","metin":"Güvenlik için şebekeden izole, uygun bir AC-DC adaptör kullanılmalı; breadboard üzerinde doğrudan şebeke gerilimi kullanılmamalıdır. Çıkışların belirtilen frekans ve genlik koşullarını sağladığı osiloskop ölçümleriyle doğrulanmalıdır."},
    {"konu":"Breadboard","yer":"Bölüm 5","metin":"Breadboard üzerinde kurulan devrenin net ve anlaşılır görsellerini ekleyiniz. Bağlantılar açıkça görülebilir olmalı ve devre yapısı takip edilebilir şekilde sunulmalıdır."},
-   {"konu":"Video","yer":"Kısıtlar, madde 6","metin":"Ekip üyelerini, projenin genel tanıtımını ve devrenin çalışma durumunu içeren 2–5 dakikalık kısa bir video hazırlanmalıdır."},
    {"konu":"Video","yer":"Kısıtlar, madde 6","metin":"Video içeriğinde, devrenin breadboard üzerinde çalışır durumda olduğu açık şekilde gösterilmelidir. Bu kayıt, devrenin son teslim veya sunum sırasında çalışmaması durumunda referans olarak kullanılacak ve değerlendirme sürecinde dikkate alınacaktır."},
    {"konu":"Simülasyon","yer":"Bölüm 6","metin":"PROTEUS veya PSPICE kullanılarak gerçekleştirilen devre simülasyonunu yapınız ve elde edilen devre çizimini ekleyiniz. Simülasyon çıktıları devrenin çalışmasını destekleyecek şekilde sunulmalıdır."},
    {"konu":"Teslim","yer":"Kısıtlar, madde 6","metin":"Projenin son teslim tarihi 29 ARALIK 2026 SALI günüdür."}
@@ -114,7 +113,7 @@
    "olc":[{"kirmizi":"2-J4","siyah":"2-Ü-3","ne":"Çıkış, genlik tam açık","beklenen":"Yaklaşık 16–18 V tepeden tepeye. En az 5 V şartı fazlasıyla sağlanır."},{"kirmizi":"2-J4","siyah":"2-Ü-3","ne":"Kademe 1 (470 nF)","beklenen":"Yaklaşık 5–147 Hz"},{"kirmizi":"2-J4","siyah":"2-Ü-3","ne":"Kademe 2 (47 nF)","beklenen":"Yaklaşık 50 Hz–1,4 kHz"},{"kirmizi":"2-J4","siyah":"2-Ü-3","ne":"Kademe 3 (4,7 nF)","beklenen":"Yaklaşık 420 Hz–11,8 kHz"},{"kirmizi":"2-J4","siyah":"2-Ü-3","ne":"Kademe 4 (boş, yalnız 1 nF)","beklenen":"Yaklaşık 2,4–60 kHz. 50 kHz’i burada ayarla."}],
    "gor":"Üç dalgayı da dene. 50 kHz’de karenin kenarları hafif eğik görünür, bu TL082’nin hız sınırıdır. Değerler simülasyondan gelir, parça toleransıyla frekans %15 kadar sapabilir. 50 kHz’e çıkamıyorsan C12’yi ölç, 1 nF’tan büyükse daha küçüğünü tak.",
    "kes":["U2 veya U3 ısınıyorsa.","TP1 +11 V’un altına veya TP3 −11 V’tan sıfıra doğru düştüyse.","Çıkış düz çizgiyse ama SQ, TRI ve SIN varsa gücü kes ve J5, J6 tellerini kontrol et."],
-   "sonra":"Videoyu şimdi çek: önce breadboard, sonra osiloskopta üç dalga, 10 Hz ve 50 kHz, en son ekip. 2–5 dakika."}
+   "sonra":"Videoyu şimdi çek: önce breadboard, sonra osiloskopta üç dalga, 10 Hz ve 50 kHz. 2–5 dakika."}
  },
  "panel": {
   "PI1": {"baslik":"Tahta dışındaki kısa bağlantılar","not":"Bunlar breadboard’a girmez, panel parçalarının kendi uçları arasında yapılır.",

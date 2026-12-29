@@ -1,6 +1,6 @@
 # Analog Sinyal Jeneratörü
 
-LM311, TL082 ve BC547 ile kurulmuş sinüs, üçgen ve kare dalga üreteci. Hazır sinyal üreteci entegresi kullanılmadı.
+LM311, TL082 ve BC547 kullanarak sinüs, üçgen ve kare dalga üreten bir sinyal jeneratörü yaptım. Hazır sinyal üreteci entegresi kullanmadım. Devreyi PSpice'ta simüle ettim, hem breadboard'da hem de tek yüzlü PCB üzerinde kurup çalıştırdım.
 
 ![Kart ve ön panelin 3D montajı](RevB_Tam_Montaj/Tam_Montaj.png)
 
@@ -14,13 +14,13 @@ LM311, TL082 ve BC547 ile kurulmuş sinüs, üçgen ve kare dalga üreteci. Haz�
 
 [Çalışma ilkesi](#nasıl-çalışıyor) · [Simülasyon](#simülasyon-sonuçları) · [Gerçek devre](#gerçek-devrenin-durumu) · [Arıza giderme](#arıza-gidermeden-çıkan-dersler) · [Dosyalar](#klasörler) · [Yapım notları](#kendiniz-yapacaksanız)
 
-*An analog function generator (sine, triangle, square; 10 Hz – 50 kHz by design) built from an LM311, two TL082s and a BC547 pair, with no dedicated waveform IC. Documentation is in Turkish.*
+*I built this analog function generator (sine, triangle, square; 10 Hz – 50 kHz by design) from an LM311, two TL082s and a BC547 pair, with no dedicated waveform IC. Documentation is in Turkish.*
 
 ## Nasıl çalışıyor
 
 ![Kare, üçgen ve sinüsün oluşumu](gorseller/calisma.gif)
 
-*Animasyon çok yavaşlatılmıştır. Dalgalar ideal çizilmiştir, ölçüm değildir.*
+*Animasyonu çok yavaşlattım. Dalgalar ideal çizimdir, ölçüm değildir.*
 
 Kare dalga üçgeni sürer, üçgen de sınıra gelince karenin yönünü değiştirir. Devre bu döngüyle kendi kendine salınır. Sinüs, üçgenin tepeleri yuvarlatılarak elde edilir.
 
@@ -41,7 +41,7 @@ Kare dalga üçgeni sürer, üçgen de sınıra gelince karenin yönünü deği�
 
 ## Simülasyon sonuçları
 
-PSpice, ideal ±12 V besleme, genlik potu tam açık. **Bunlar ölçüm değildir.**
+Devreyi PSpice'ta ideal ±12 V besleme ve tam açık genlik potuyla simüle ettim. **Bunlar ölçüm değildir.**
 
 | Frekans | Kare | Üçgen | Sinüs | Sinüs THD |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ PSpice, ideal ±12 V besleme, genlik potu tam açık. **Bunlar ölçüm değildi
 
 ### PSpice dalga şekilleri
 
-Her grafikte üstten alta çıkıştaki kare, üçgen ve sinüs var. Üçü de aynı çıkıştan, komütatörün üç konumu için ayrı ayrı alındı.
+Her grafikte üstten alta çıkıştaki kare, üçgen ve sinüs var. Üçünü de aynı çıkıştan, komütatörün üç konumu için ayrı ayrı aldım.
 
 **Yaklaşık 927 Hz** (C = 48 nF, pot 2 kΩ)
 
@@ -81,33 +81,33 @@ Her grafikte üstten alta çıkıştaki kare, üçgen ve sinüs var. Üçü de a
 
 ![OrCAD şeması 2](gorseller/pspice_sema_2.png)
 
-Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil edildi.
+Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil ettim.
 
 </details>
 
 ## Gerçek devrenin durumu
 
-![Lehimlenmiş kart](gorseller/pcb.jpg)
+![Lehimlediğim kart](gorseller/kart.jpg)
 
-*Kartın 28 Aralık 2026'daki, arıza giderme sırasındaki hâli.*
+*Lehimlediğim kart, 22 Aralık 2026. DC-DC modülünü ve üç kondansatörü bu fotoğraftan sonra taktım.*
 
-- **Breadboard:** Üç dalga da osiloskopta görüldü.
-- **PCB:** Çıkış katındaki arızalı TL082 değiştirildikten sonra çalıştı.
-- **Ölçülmeyenler:** Frekans aralığının tamamı ve sinüs bozulması (THD) gerçek devrede sistemli olarak ölçülmedi.
+- **Breadboard:** Üç dalgayı da osiloskopta gördüm.
+- **PCB:** Çıkış katındaki arızalı TL082'yi değiştirdikten sonra çalıştı.
+- **Ölçmediklerim:** Frekans aralığının tamamını ve sinüs bozulmasını (THD) gerçek devrede sistemli olarak ölçmedim.
 
 ### Bilinen sorunlar
 
-- Breadboard'da kare dalga bir ölçümde en çok 6 Vpp çıktı, öteki dalgalar yaklaşık 18 Vpp idi. Nedeni bulunmadı.
-- PCB'de güç LED'i ara sıra sönükleşti. Gevşek temas veya soğuk lehimden şüphelenildi, doğrulanmadı.
+- Breadboard'da kare dalga bir ölçümde en çok 6 Vpp çıktı, öteki dalgalar yaklaşık 18 Vpp idi. Nedenini bulamadım.
+- PCB'de güç LED'i ara sıra sönükleşti. Gevşek temas veya soğuk lehimden şüpheleniyorum, doğrulamadım.
 - 50 kHz'te karenin kenarları eğikleşir; nedeni TL082'nin hız sınırıdır.
 
 ## Arıza gidermeden çıkan dersler
 
 | Belirti | Neden / çözüm |
 |---|---|
-| PCB'de ±12 V var, hiç dalga yok | Frekans potunun uçları boştaydı. Bu uçlar boşken devre salınmaz |
+| PCB'de ±12 V var, hiç dalga yok | Frekans potunun uçlarını boşta bırakmıştım. Bu uçlar boşken devre salınmaz |
 | Hâlâ dalga yok | LM311'in 8. bacağı sokete değmiyordu. Voltajı sokette değil, **entegrenin kendi bacağında** ölçün |
-| Kare ve üçgen kendi hatlarında var, çıkışta yok veya bozuk; sinüs yok | Çıkış katındaki TL082 (U3) bozuktu, değiştirilince düzeldi |
+| Kare ve üçgen kendi hatlarında var, çıkışta yok veya bozuk; sinüs yok | Çıkış katındaki TL082 (U3) bozuktu, değiştirince düzeldi |
 | Breadboard'da sinüs yerine dar çukurlar | Simetri trimpotuna +12 V gelmiyordu |
 | Sigorta sürekli atıyor | Yerine tel takmayın. Akımı geçici olarak 1 kΩ ile sınırlayıp arızayı arayın |
 
@@ -127,8 +127,8 @@ Komütatör ve genlik potu simülasyonda dirençlerle (RS1–RS3, RGEN) temsil e
 
 - KiCad 9 ile açın: `Sinyal_RevB/Sinyal/Sinyal.kicad_pro`. ERC 0 hata, DRC 0 ihlal.
 - Transfer çizimini **%100 ölçekte** basın, delikleri parçalarla karşılaştırmadan aşındırmayın.
-- Parçaları bakır yüze takarsanız kart KiCad görünüşünün aynası olur. Fotoğraftaki kartta bu yüzden entegrelerin bacakları ters kıvrıldı.
-- Fotoğraftaki kartta tasarımdaki 2 W'lık A1212S-2WR3 yerine 1 W'lık bir A1212S kullanıldı.
+- Parçaları bakır yüze takarsanız kart KiCad görünüşünün aynası olur. Ben böyle yaptığım için entegrelerin bacaklarını ters kıvırdım.
+- Tasarımda 2 W'lık A1212S-2WR3 var, ben kartımda 1 W'lık bir A1212S kullandım.
 - Dalga komütatörünü **güç kapalıyken** çevirin.
 
 **Güvenlik:** Devre yalnız 12 V DC ile çalışır. Şebekeden yalıtılmış bir adaptör kullanın.
